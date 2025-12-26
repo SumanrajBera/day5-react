@@ -1,0 +1,367 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+:root {
+  --theme-primary: #150315;
+  --theme-secondary: #241C2F;
+  --theme-accent: #9b489b;
+  --font-title: "Montserrat", sans-serif;
+  --font-para: "Poppins", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  background-color: #150315;
+  color: #f1f1f1;
+  font-family: var(--font-para);
+}
+
+#root {
+  width: 100%;
+  max-width: 1800px;
+  margin-inline: auto;
+}
+#root .bottom {
+  width: 100%;
+  height: 60px;
+}
+#root nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 70px;
+  background-color: var(--theme-secondary);
+  font-size: 1.2rem;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#root nav .left .logo {
+  font-size: 1.5rem;
+  font-family: var(--font-title);
+}
+#root nav .left .logo i {
+  color: var(--theme-accent);
+}
+#root nav .left .search {
+  display: none;
+}
+#root nav .icons {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+#root nav .icons img {
+  width: 1.5rem;
+  aspect-ratio: 1/1;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 50%;
+  outline: 1px solid;
+  outline-offset: 2px;
+  display: none;
+}
+#root .mobNav {
+  position: fixed;
+  bottom: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 60px;
+  background-color: var(--theme-secondary);
+  font-size: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+}
+#root .mobNav img {
+  width: 1.5rem;
+  aspect-ratio: 1/1;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 50%;
+  outline: 1px solid;
+  outline-offset: 2px;
+}
+#root .hero {
+  width: 100%;
+  padding: 1rem;
+}
+#root .hero .movie {
+  width: 100%;
+  height: 60vh;
+  background: linear-gradient(rgba(21, 3, 21, 0.1019607843), #150315), url(./assets/moviePoster.jpg);
+  background-size: cover;
+  background-position: center;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+#root .hero .movie .movieTitle {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 5vw, 5rem);
+}
+#root .hero .movie .movieDesc {
+  display: none;
+}
+#root .hero .movie .btnGrp {
+  display: flex;
+  gap: 1rem;
+}
+#root .hero .movie .btnGrp .tspBtn {
+  font-size: 1rem;
+  padding: 0.2rem 0.5rem;
+  background-color: rgba(92, 77, 112, 0.5058823529);
+  -webkit-backdrop-filter: blur(5px);
+          backdrop-filter: blur(5px);
+  border-radius: 0.2rem;
+  color: #f1f1f1;
+  border: 0;
+  outline: 0;
+}
+#root .hero .movie .btn {
+  width: -moz-fit-content;
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  background-color: var(--theme-accent);
+  border: none;
+  outline: none;
+  font-weight: 600;
+  font-size: 1rem;
+  gap: 0.2rem;
+  padding: 0.5rem 0.5rem;
+  border-radius: 0.2rem;
+}
+#root .continue {
+  width: 100%;
+  padding: 1rem;
+}
+#root .continue h2 {
+  text-transform: capitalize;
+  margin-bottom: 1rem;
+}
+#root .continue .cardGrp {
+  width: 100%;
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--theme-secondary) rgba(0, 0, 0, 0);
+}
+#root .continue .cardGrp .card {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 1/0.5;
+  background-color: var(--theme-secondary);
+  padding: 1rem;
+  border: 2px solid #b8b8b8;
+  border-radius: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+#root .continue .cardGrp .card .grp {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: baseline;
+}
+#root .continue .cardGrp .card .grp .title {
+  width: 50%;
+}
+#root .continue .cardGrp .card .grp .timers {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+#root .continue .cardGrp .card .progress {
+  width: 100%;
+  height: 5px;
+  background-color: var(--theme-secondary);
+  border-radius: 50px;
+  overflow: hidden;
+}
+#root .continue .cardGrp .card .progress .track {
+  height: 100%;
+  border-radius: 50px;
+  background-color: var(--theme-accent);
+}
+#root .continue .cardGrp::-webkit-scrollbar {
+  margin-top: 1rem;
+  width: 40px;
+}
+#root .continue .cardGrp::-webkit-scrollbar-thumb {
+  background-color: #888;
+  border-radius: 50px;
+}
+#root .continue .cardGrp::-webkit-scrollbar-track {
+  background: transparent;
+}
+#root .mightLike {
+  width: 100%;
+  padding: 0 1rem 1rem;
+}
+#root .mightLike h2 {
+  text-transform: capitalize;
+  margin-bottom: 1rem;
+}
+#root .mightLike .cardGrp {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  place-items: center;
+}
+#root .mightLike .cardGrp .card {
+  width: 100%;
+  aspect-ratio: 1/1.5;
+  background-color: var(--theme-secondary);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: flex-end;
+  border: 2px solid rgba(213, 213, 213, 0.6274509804);
+}
+#root .mightLike .cardGrp .card .det {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: baseline;
+}
+#root .mightLike .cardGrp .card .det .title {
+  width: 50%;
+}
+#root .mightLike .cardGrp .card .det .timers {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+#root .sidebar {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  #root .bottom {
+    display: none;
+  }
+  #root nav .left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  #root nav .left .search {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    background-color: var(--theme-primary);
+    border-radius: 0.2rem;
+    border: 1px solid rgba(241, 241, 241, 0.3647058824);
+  }
+  #root nav .left .search i {
+    font-size: 1rem;
+  }
+  #root nav .left .search input {
+    width: 280px;
+    background-color: transparent;
+    color: #f1f1f1;
+    outline: none;
+    border: none;
+  }
+  #root nav .icons .ri-search-2-line {
+    display: none;
+  }
+  #root nav .icons img {
+    display: block;
+  }
+  #root .mobNav {
+    display: none;
+  }
+  #root .hero .movie .movieTitle {
+    line-height: 1;
+  }
+  #root .hero .movie .movieDesc {
+    display: block;
+    width: 70%;
+    margin-bottom: 0.5rem;
+  }
+  #root .continue .cardGrp::-webkit-scrollbar {
+    display: block;
+  }
+  #root .mightLike .cardGrp {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #root .mightLike .cardGrp .card {
+    max-width: 100%;
+    aspect-ratio: 1/1.2;
+  }
+}
+@media (min-width: 900px) {
+  #root .mightLike .cardGrp {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #root .mightLike .cardGrp .card {
+    max-width: 100%;
+    aspect-ratio: 1/1.5;
+  }
+}
+@media (min-width: 1200px) {
+  #root .mightLike .cardGrp {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  #root .mightLike .cardGrp .card {
+    max-width: 100%;
+    aspect-ratio: 1/1.5;
+  }
+  #root .grp {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 20% 80%;
+  }
+  #root .grp .right {
+    width: 100%;
+  }
+  #root .grp .sidebar {
+    width: 100%;
+    display: block;
+    padding: 1rem 0 1rem 0.5rem;
+  }
+  #root .grp .sidebar .stickyWrap {
+    position: sticky;
+    top: calc(70px + 1rem);
+  }
+  #root .grp .sidebar .box {
+    width: 100%;
+    height: calc(100vh - 100px);
+    max-height: 800px;
+    background-color: var(--theme-secondary);
+    padding: 1rem;
+    border-radius: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  #root .grp .sidebar .box .links p + p {
+    margin-top: 1rem;
+  }
+  #root .grp .sidebar .box .links hr {
+    margin-block: 1rem;
+  }
+}/*# sourceMappingURL=style.css.map */
